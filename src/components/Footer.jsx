@@ -86,18 +86,25 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Columns */}
-      <div className="container-x relative grid gap-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
-        <motion.div {...fade(0)} className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur">
-          <div className="flex items-center gap-3">
-            <img src={asset('images/logo-badge.png')} alt="" className="h-16 w-auto" />
-            <img src={asset('images/logo-wordmark.png')} alt="LIFE LONG" className="h-6 w-auto" />
+      {/* Footer rows */}
+      <div className="container-x relative py-12 sm:py-14">
+        {/* Row 1: brand */}
+        <motion.div
+          {...fade(0)}
+          className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-white/[0.03] p-6 text-center backdrop-blur sm:p-8 lg:flex-row lg:justify-between lg:text-left"
+        >
+          <div className="flex min-w-0 flex-col items-center gap-3 sm:flex-row lg:items-center">
+            <img src={asset('images/logo-badge.png')} alt="" className="h-16 w-auto shrink-0 sm:h-20" />
+            <div className="min-w-0">
+              <img src={asset('images/logo-wordmark.png')} alt="LIFE LONG" className="mx-auto h-6 w-auto max-w-full sm:mx-0 sm:h-7" />
+              <p className="mt-2 text-[10px] font-bold tracking-[0.2em] text-white/50 sm:text-[11px]">EMERGENCY MEDICAL SERVICE</p>
+            </div>
           </div>
-          <p className="mt-2 text-[10px] font-bold tracking-[0.2em] text-white/50">EMERGENCY MEDICAL SERVICE</p>
-          <p className="mt-5 text-sm leading-relaxed">
+          <p className="max-w-md text-sm leading-relaxed lg:border-l lg:border-white/10 lg:pl-8">
             Dependable ambulance transportation and emergency medical support from MCH, Parippally, Kollam.
+            Available 24 hours a day, 7 days a week.
           </p>
-          <div className="mt-6 flex gap-3">
+          <div className="flex shrink-0 gap-3">
             <a
               href={BUSINESS.instagramUrl}
               target="_blank"
@@ -128,73 +135,80 @@ export default function Footer() {
           </div>
         </motion.div>
 
-        <motion.div {...fade(0.08)} className="p-2 sm:p-4">
+        {/* Row 2: reach us */}
+        <motion.div {...fade(0.08)} className="mt-10">
+          <ColumnTitle>Reach us</ColumnTitle>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {PHONES.map((p) => (
+              <a
+                key={p.raw}
+                href={telLink(p.raw)}
+                className="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 transition hover:border-emergency/60 hover:bg-emergency/10"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emergency text-white transition-transform group-hover:rotate-12">
+                  <Phone className="h-4 w-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-bold text-white">{p.display}</span>
+                  <span className="block truncate text-xs text-white/50">{p.label}</span>
+                </span>
+              </a>
+            ))}
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 transition hover:border-whatsapp/60 hover:bg-whatsapp/10"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-whatsapp text-white">
+                <WhatsAppIcon />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-bold text-white">{WHATSAPP_DISPLAY}</span>
+                <span className="block truncate text-xs text-white/50">WhatsApp enquiries</span>
+              </span>
+            </a>
+          </div>
+          <div className="mt-4 flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-8">
+            <a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-white">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emergency" /> {BUSINESS.address}
+            </a>
+            <p className="flex items-center gap-2">
+              <Clock className="h-4 w-4 shrink-0 text-emergency" /> Open 24 hours · 7 days
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Row 3: explore */}
+        <motion.div {...fade(0.12)} className="mt-10 border-t border-white/10 pt-8">
           <ColumnTitle>Explore</ColumnTitle>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm lg:grid-cols-1">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
             {NAV_LINKS.map((l) => (
               <li key={l.id}>
-                <a href={`#${l.id}`} className="group inline-flex items-center gap-1 transition hover:text-white">
+                <a href={`#${l.id}`} className="group inline-flex items-center gap-1 font-semibold transition hover:text-white">
                   {l.label}
-                  <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
                 </a>
               </li>
             ))}
           </ul>
         </motion.div>
 
-        <motion.div {...fade(0.16)} className="p-2 sm:p-4">
-          <ColumnTitle>Services</ColumnTitle>
+        {/* Row 4: services */}
+        <motion.div {...fade(0.16)} className="mt-8 border-t border-white/10 pt-8">
+          <ColumnTitle>Our services</ColumnTitle>
           <ul className="flex flex-wrap gap-2">
             {SERVICES.map((s) => (
               <li key={s.key}>
                 <a
                   href="#services"
-                  className="inline-block rounded-full border border-white/10 px-3 py-1.5 text-xs transition hover:border-emergency hover:bg-emergency hover:text-white"
+                  className="inline-block rounded-full border border-white/10 px-3.5 py-1.5 text-xs transition hover:border-emergency hover:bg-emergency hover:text-white"
                 >
                   {s.title}
                 </a>
               </li>
             ))}
           </ul>
-        </motion.div>
-
-        <motion.div {...fade(0.24)} className="space-y-3">
-          <ColumnTitle>Reach us</ColumnTitle>
-          {PHONES.map((p) => (
-            <a
-              key={p.raw}
-              href={telLink(p.raw)}
-              className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 transition hover:border-emergency/60 hover:bg-emergency/10"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emergency text-white transition-transform group-hover:rotate-12">
-                <Phone className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block font-bold text-white">{p.display}</span>
-                <span className="block text-xs text-white/50">{p.label}</span>
-              </span>
-            </a>
-          ))}
-          <a
-            href={waLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 transition hover:border-whatsapp/60 hover:bg-whatsapp/10"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-whatsapp text-white">
-              <WhatsAppIcon />
-            </span>
-            <span>
-              <span className="block font-bold text-white">{WHATSAPP_DISPLAY}</span>
-              <span className="block text-xs text-white/50">WhatsApp enquiries</span>
-            </span>
-          </a>
-          <p className="flex items-start gap-2 pt-2 text-sm">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emergency" /> {BUSINESS.address}
-          </p>
-          <p className="flex items-center gap-2 text-sm">
-            <Clock className="h-4 w-4 text-emergency" /> Open 24 hours · 7 days
-          </p>
         </motion.div>
       </div>
 
