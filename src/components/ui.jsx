@@ -38,13 +38,13 @@ export function InstagramIcon({ className = 'h-5 w-5' }) {
 /** Official LIFE LONG badge + wordmark (assets in public/images/). */
 export function Logo({ light = false, compact = false }) {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-2 sm:gap-2.5">
       <img
         src={asset('images/logo-badge.png')}
         alt=""
-        width="191"
-        height="240"
-        className={`w-auto shrink-0 drop-shadow-md ${compact ? 'h-11' : 'h-12 sm:h-14'}`}
+        width="320"
+        height="254"
+        className={`w-auto shrink-0 drop-shadow-md ${compact ? 'h-10' : 'h-10 sm:h-14 xl:h-12'}`}
       />
       <span className="leading-none">
         <img
@@ -52,7 +52,7 @@ export function Logo({ light = false, compact = false }) {
           alt="LIFE LONG"
           width="900"
           height="102"
-          className={`block w-auto ${compact ? 'h-5' : 'h-5 sm:h-6'}`}
+          className={`block w-auto ${compact ? 'h-4' : 'h-4 sm:h-6 xl:h-5'}`}
         />
         {!compact && (
           <span

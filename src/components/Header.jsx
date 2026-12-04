@@ -142,7 +142,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-navy-900 text-white xl:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-900 text-white sm:h-11 sm:w-11 xl:hidden"
               aria-label="Open menu"
               aria-expanded={open}
             >
