@@ -45,7 +45,7 @@ All business details (phone numbers, WhatsApp number, address, Instagram, servic
 
 ## Photos
 
-The fleet photos in `public/images/lifelong-ambulances-*.jpg` are cropped from LIFE LONG's own
+Photos in `public/images/fleet/` are real LIFE LONG photographs (WebP, resized, location metadata removed).
 business card (originals in `reference/`), so they show the real vehicles but at low resolution.
 No third-party ambulance photos are used.
 

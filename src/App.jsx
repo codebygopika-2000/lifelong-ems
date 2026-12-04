@@ -12,6 +12,7 @@ import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import FloatingContact from './components/FloatingContact'
+import Ticker from './components/Ticker'
 
 export default function App() {
   return (
@@ -25,11 +26,13 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Ticker />
         <About />
         <Services />
         <Ambulances />
         <WhyUs />
         <Gallery />
+        <Ticker tone="navy" />
         <Instagram />
         <Enquiry />
         <FAQ />

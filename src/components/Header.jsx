@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Clock, Menu, MapPin, Phone, X } from 'lucide-react'
 import { BUSINESS, NAV_LINKS, PHONES, PRIMARY_PHONE, telLink } from '../data/site'
 import { InstagramIcon, Logo } from './ui'
+import { AmbulanceSVG } from './Ambulance'
 
 function useActiveSection() {
   const [active, setActive] = useState('home')
@@ -20,6 +21,21 @@ function useActiveSection() {
     return () => observer.disconnect()
   }, [])
   return active
+}
+
+/** Scroll progress line with a small ambulance driving along it. */
+function ScrollRoad() {
+  const { scrollYProgress } = useScroll()
+  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 25 })
+  const left = useTransform(p, (v) => `calc(${v * 100}% - ${v * 46}px)`)
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-slate-200/60" aria-hidden="true">
+      <motion.div className="h-full origin-left bg-gradient-to-r from-emergency to-red-400" style={{ scaleX: p }} />
+      <motion.div className="absolute -top-[17px] w-[46px]" style={{ left }}>
+        <AmbulanceSVG className="w-full" />
+      </motion.div>
+    </div>
+  )
 }
 
 export default function Header() {
@@ -91,7 +107,7 @@ export default function Header() {
 
       {/* Main navigation */}
       <nav
-        className={`transition-all duration-300 ${
+        className={`relative transition-all duration-300 ${
           scrolled ? 'bg-white/95 shadow-card backdrop-blur-md' : 'bg-white/90 backdrop-blur'
         }`}
         aria-label="Main"
@@ -150,6 +166,7 @@ export default function Header() {
             </button>
           </div>
         </div>
+        <ScrollRoad />
       </nav>
 
       {/* Mobile menu */}

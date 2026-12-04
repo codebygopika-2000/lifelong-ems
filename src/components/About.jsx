@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { CheckCircle2, MapPin, Phone } from 'lucide-react'
 import { PRIMARY_PHONE, telLink } from '../data/site'
-import { Reveal, asset } from './ui'
+import { ParallaxImg, Reveal, asset } from './ui'
 
 const POINTS = [
   'ICU, NICU & PICU ambulances',
@@ -20,17 +20,25 @@ export default function About() {
           <div className="absolute -left-6 -top-6 h-40 w-40 rounded-3xl bg-emergency-soft" />
           <div className="absolute -bottom-6 -right-6 h-40 w-40 rounded-3xl bg-navy-900/5" />
           <div className="group relative overflow-hidden rounded-3xl shadow-lift">
-            <img
-              src={asset('images/lifelong-ambulances-2.jpg')}
-              alt="LIFE LONG ambulances, including a mobile ICU vehicle"
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+            <ParallaxImg
+              src="images/fleet/mobile-icu.webp"
+              alt="LIFE LONG Mobile ICU ambulance"
+              className="aspect-[4/5] w-full sm:aspect-[5/5]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent" />
             <div className="absolute bottom-5 left-5 right-5 flex items-center gap-2 text-sm font-semibold text-white">
               <MapPin className="h-4 w-4 text-red-400" /> Based at MCH, Parippally, Kollam
             </div>
           </div>
+          <motion.div
+            initial={{ opacity: 0, y: 40, rotate: -6 }}
+            whileInView={{ opacity: 1, y: 0, rotate: -4 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute -bottom-10 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-white shadow-lift sm:block lg:w-48"
+          >
+            <img src={asset('images/fleet/fleet-daylight.webp')} alt="LIFE LONG ambulance fleet" loading="lazy" className="aspect-[3/4] w-full object-cover" />
+          </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}

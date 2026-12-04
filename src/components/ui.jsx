@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import {
   Ambulance, Baby, Clock, Cross, Flower2, HeartPulse, MapPin, PhoneCall,
   Route, Smile, Snowflake, Stethoscope, Wind,
@@ -117,5 +118,23 @@ export function LiveBadge({ light = false, label = '24/7 Emergency Service' }) {
       </span>
       {label}
     </span>
+  )
+}
+
+/** Image that drifts slightly as the page scrolls (parallax). Wrapper must set the size. */
+export function ParallaxImg({ src, alt, className = '', strength = 40 }) {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [-strength, strength])
+  return (
+    <div ref={ref} className={`relative overflow-hidden ${className}`}>
+      <motion.img
+        src={asset(src)}
+        alt={alt}
+        loading="lazy"
+        style={{ y }}
+        className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover"
+      />
+    </div>
   )
 }
