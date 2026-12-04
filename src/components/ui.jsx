@@ -35,33 +35,31 @@ export function InstagramIcon({ className = 'h-5 w-5' }) {
   )
 }
 
-/** Badge mark based on the winged Star of Life logo on the business card. */
+/** Official LIFE LONG badge + wordmark (assets in public/images/). */
 export function Logo({ light = false, compact = false }) {
   return (
-    <span className="flex items-center gap-3">
-      <svg viewBox="0 0 120 80" className={compact ? 'h-10 w-auto' : 'h-10 w-auto sm:h-12'} aria-hidden="true">
-        {/* wings */}
-        <g fill="#e11d2e">
-          <path d="M42 34c-10-8-24-10-38-6 8 2 12 5 14 8-6 0-10 1-13 3 8 1 13 3 16 6-4 1-7 2-9 4 10 1 20-1 30-6z" />
-          <path d="M78 34c10-8 24-10 38-6-8 2-12 5-14 8 6 0 10 1 13 3-8 1-13 3-16 6 4 1 7 2 9 4-10 1-20-1-30-6z" />
-        </g>
-        <circle cx="60" cy="40" r="27" fill="#0a1733" stroke="#e11d2e" strokeWidth="2.5" />
-        <g fill="#ffffff">
-          <rect x="56.5" y="24" width="7" height="32" rx="1.2" />
-          <rect x="56.5" y="24" width="7" height="32" rx="1.2" transform="rotate(60 60 40)" />
-          <rect x="56.5" y="24" width="7" height="32" rx="1.2" transform="rotate(-60 60 40)" />
-        </g>
-        <path d="M60 28v24" stroke="#0a1733" strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M57.5 32c3.4 1.2 3.4 3.4 0 4.6s-3.4 3.4 0 4.6 3.4 3.4 0 4.6" fill="none" stroke="#0a1733" strokeWidth="1.4" strokeLinecap="round" />
-      </svg>
+    <span className="flex items-center gap-2.5">
+      <img
+        src={asset('images/logo-badge.png')}
+        alt=""
+        width="191"
+        height="240"
+        className={`w-auto shrink-0 drop-shadow-md ${compact ? 'h-11' : 'h-12 sm:h-14'}`}
+      />
       <span className="leading-none">
-        <span
-          className={`block whitespace-nowrap font-display text-xl font-black italic tracking-wider sm:text-2xl ${light ? 'text-white' : 'text-navy-900'}`}
-        >
-          LIFE <span className="text-emergency">LONG</span>
-        </span>
+        <img
+          src={asset('images/logo-wordmark.png')}
+          alt="LIFE LONG"
+          width="900"
+          height="102"
+          className={`block w-auto ${compact ? 'h-5' : 'h-5 sm:h-6'}`}
+        />
         {!compact && (
-          <span className={`mt-1 hidden whitespace-nowrap text-[9px] font-bold sm:block tracking-[0.18em] sm:text-[10px] ${light ? 'text-white/70' : 'text-slate-500'}`}>
+          <span
+            className={`mt-1.5 hidden whitespace-nowrap text-[9px] font-bold tracking-[0.18em] sm:block sm:text-[10px] xl:hidden ${
+              light ? 'text-white/70' : 'text-slate-500'
+            }`}
+          >
             EMERGENCY MEDICAL SERVICE
           </span>
         )}

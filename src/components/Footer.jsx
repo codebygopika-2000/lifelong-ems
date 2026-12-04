@@ -1,5 +1,5 @@
 import { MapPin, Phone } from 'lucide-react'
-import { BUSINESS, NAV_LINKS, PHONES, SERVICES, mapsDirectionsUrl, telLink, waLink } from '../data/site'
+import { BUSINESS, NAV_LINKS, PHONES, SERVICES, WHATSAPP_DISPLAY, mapsDirectionsUrl, telLink, waLink } from '../data/site'
 import { InstagramIcon, LiveBadge, Logo, WhatsAppIcon } from './ui'
 
 export default function Footer() {
@@ -67,7 +67,7 @@ export default function Footer() {
             ))}
             <li>
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
-                <WhatsAppIcon className="h-4 w-4 text-whatsapp" /> WhatsApp: 73562 41223
+                <WhatsAppIcon className="h-4 w-4 text-whatsapp" /> WhatsApp: {WHATSAPP_DISPLAY}
               </a>
             </li>
             <li>

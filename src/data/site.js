@@ -12,15 +12,18 @@ export const BUSINESS = {
   mapsQuery: 'Medical College Hospital, Parippally, Kollam, Kerala',
 }
 
-// Primary number first: used for WhatsApp and the main CALL NOW buttons.
+// Primary call number first: used by the main CALL NOW buttons.
 export const PHONES = [
-  { display: '73562 41223', raw: '7356241223', label: 'Primary · Calls & WhatsApp', primary: true },
-  { display: '85474 86300', raw: '8547486300', label: 'Emergency Line' },
+  { display: '85474 86300', raw: '8547486300', label: 'Primary · Emergency Calls', primary: true },
+  { display: '73562 41223', raw: '7356241223', label: 'Calls & WhatsApp' },
   { display: '90723 41710', raw: '9072341710', label: 'Emergency Line' },
 ]
 
 export const PRIMARY_PHONE = PHONES[0]
+
+// WhatsApp enquiries go to 7356241223.
 export const WHATSAPP_NUMBER = '917356241223'
+export const WHATSAPP_DISPLAY = '73562 41223'
 
 export const telLink = (raw) => `tel:${raw}`
 
@@ -144,7 +147,7 @@ export const WHY_US = [
 export const FAQS = [
   {
     q: 'How do I book an ambulance in an emergency?',
-    a: 'Call us directly on 7356241223, 8547486300 or 9072341710. For an emergency, calling is the fastest way to reach us. For planned transfers you can also use the WhatsApp enquiry form on this page.',
+    a: 'Call us directly on 8547486300, 7356241223 or 9072341710. For an emergency, calling is the fastest way to reach us. For planned transfers you can also use the WhatsApp enquiry form on this page.',
   },
   {
     q: 'Are you available at night and on holidays?',

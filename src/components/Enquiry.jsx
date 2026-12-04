@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AlertTriangle, Info, Phone, Send } from 'lucide-react'
-import { AMBULANCE_TYPES, PHONES, PRIMARY_PHONE, telLink, waLink } from '../data/site'
+import { AMBULANCE_TYPES, PHONES, PRIMARY_PHONE, WHATSAPP_DISPLAY, telLink, waLink } from '../data/site'
 import { Reveal, SectionHeading, WhatsAppIcon } from './ui'
 
 const EMPTY = {
@@ -187,7 +187,7 @@ export default function Enquiry() {
                     </p>
                     <p className="mt-2">
                       WhatsApp has opened with your enquiry details. Please press <strong>Send</strong> in WhatsApp to
-                      deliver it to LIFE LONG ({PRIMARY_PHONE.display}). Our team will reply to confirm availability. This
+                      deliver it to LIFE LONG (WhatsApp {WHATSAPP_DISPLAY}). Our team will reply to confirm availability. This
                       is not a confirmed booking until we respond.
                     </p>
                     <p className="mt-3 flex flex-wrap gap-3">

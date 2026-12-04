@@ -1,6 +1,6 @@
 import { Clock, MapPin, Navigation, Phone } from 'lucide-react'
 import { BUSINESS, PHONES, mapsDirectionsUrl, mapsEmbedUrl, telLink, waLink } from '../data/site'
-import { InstagramIcon, LiveBadge, Reveal, SectionHeading, WhatsAppIcon } from './ui'
+import { InstagramIcon, LiveBadge, Reveal, SectionHeading, WhatsAppIcon, asset } from './ui'
 
 export default function Contact() {
   return (
@@ -15,10 +15,13 @@ export default function Contact() {
         <div className="grid gap-8 lg:grid-cols-2">
           <Reveal className="rounded-3xl bg-navy-900 p-8 text-white shadow-lift sm:p-10">
             <LiveBadge light />
-            <h3 className="mt-5 text-2xl font-black italic tracking-wide text-white sm:text-3xl">
-              LIFE <span className="text-red-400">LONG</span>
-            </h3>
-            <p className="text-sm font-bold tracking-[0.2em] text-white/70">EMERGENCY MEDICAL SERVICE</p>
+            <div className="mt-6 flex items-center gap-4">
+              <img src={asset('images/logo-badge.png')} alt="" className="h-20 w-auto drop-shadow-lg" />
+              <h3 className="m-0">
+                <img src={asset('images/logo-wordmark.png')} alt="LIFE LONG" className="h-7 w-auto sm:h-9" />
+              </h3>
+            </div>
+            <p className="mt-3 text-sm font-bold tracking-[0.2em] text-white/70">EMERGENCY MEDICAL SERVICE</p>
 
             <dl className="mt-8 space-y-6">
               <div className="flex gap-4">

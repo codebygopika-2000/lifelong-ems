@@ -97,7 +97,7 @@ export default function Header() {
         aria-label="Main"
       >
         <div className="container-x flex h-[72px] items-center justify-between gap-4">
-          <a href="#home" aria-label="LIFE LONG Emergency Medical Service – home">
+          <a href="#home" className="shrink-0 xl:mr-4" aria-label="LIFE LONG Emergency Medical Service – home">
             <Logo />
           </a>
 
@@ -106,7 +106,7 @@ export default function Header() {
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold transition-colors ${
+                  className={`relative whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-semibold transition-colors ${
                     active === id ? 'text-emergency' : 'text-navy-900 hover:text-emergency'
                   }`}
                 >
@@ -128,11 +128,11 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="hidden h-10 w-10 items-center justify-center rounded-full text-navy-900 transition hover:bg-emergency-soft hover:text-emergency sm:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-full text-navy-900 transition hover:bg-emergency-soft hover:text-emergency sm:flex xl:hidden"
             >
               <InstagramIcon />
             </a>
-            <a href={telLink(PRIMARY_PHONE.raw)} className="btn-navy hidden !px-4 !py-2.5 md:inline-flex xl:hidden 2xl:inline-flex" aria-label={`Call ${PRIMARY_PHONE.display}`}>
+            <a href={telLink(PRIMARY_PHONE.raw)} className="btn-navy hidden !px-4 !py-2.5 md:inline-flex xl:hidden" aria-label={`Call ${PRIMARY_PHONE.display}`}>
               <Phone className="h-4 w-4" /> Call
             </a>
             <a href="#enquiry" className="btn-red whitespace-nowrap !px-4 !py-2.5 text-xs sm:!px-5 sm:text-sm">

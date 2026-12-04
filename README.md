@@ -11,8 +11,8 @@ Built with **React + Vite**, **Tailwind CSS**, **Framer Motion** and **Lucide** 
 - Animated hero with Call Now, WhatsApp Enquiry and Book an Ambulance buttons, plus a 24/7 pulse indicator
 - Service cards. Each **Enquire Now** opens WhatsApp with the service name pre-filled
 - Our Ambulances section and gallery with lightbox (keyboard: ← → Esc)
-- Enquiry form with validation. Opens WhatsApp to **7356241223** with all details formatted, and clearly tells the visitor to press **Send** in WhatsApp (no fake "booking confirmed")
-- Click-to-call for all numbers: 7356241223 (primary), 8547486300, 9072341710
+- Enquiry form with validation. Opens WhatsApp to **7356241223** (WhatsApp number) with all details formatted, and clearly tells the visitor to press **Send** in WhatsApp (no fake "booking confirmed")
+- Click-to-call for all numbers: 8547486300 (primary call number), 7356241223, 9072341710
 - Instagram links to [@lifelong_emergency__](https://www.instagram.com/lifelong_emergency__/)
 - FAQ, Google Maps embed and directions link, footer with tagline
 - Floating call and WhatsApp buttons (desktop), bottom Call/WhatsApp bar (mobile)
